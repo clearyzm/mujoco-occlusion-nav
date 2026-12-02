@@ -1,0 +1,37 @@
+{
+  "version": "v9_observation_conditioned_prediction",
+  "development_seeds": [
+    620,
+    621,
+    630
+  ],
+  "validation_seeds": [
+    710
+  ],
+  "test_seeds": [
+    730,
+    731
+  ],
+  "methods": [
+    "B",
+    "C",
+    "D",
+    "D_no_depth",
+    "D_old_assoc"
+  ],
+  "behaviors": [
+    "continue",
+    "stop",
+    "reverse"
+  ],
+  "new_method": "D uses B constant velocity uncertainty, gated assignment before optimization and dummy unmatched hypotheses, robust reacquisition, current-frame depth free-space conditioning; does not claim improved C multi-mode inference",
+  "depth_assumption": "Known camera pose and ideal MuJoCo optical depth; a cell is free only if three body-height projected patches all see farther surfaces, with margins. No accumulating independent evidence across correlated frames. Motion risk score remains uncalibrated.",
+  "time_limit_s": 30,
+  "fixed_risk_threshold": 0.12,
+  "depth_likelihood_factor": 0.05,
+  "freeze": "before test; test shares generative templates, not unseen real restaurants",
+  "success": "distance<.12m, planar speed<.04m/s for .45s",
+  "near_miss": "conservative swept disk clearance<.20m, contiguous intervals counted once",
+  "comparison": "paired scene seeds and initial conditions, same RGB-D sensor packets for all methods; closed loop yields different observations",
+  "ablation": "D_no_depth retains association/reacquisition; D_old_assoc retains depth but restores original assignment and KF update"
+}

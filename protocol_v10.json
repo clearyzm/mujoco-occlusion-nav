@@ -1,0 +1,29 @@
+{
+  "version": "v10 conservative association and explanatory focus",
+  "development_seeds": [
+    730,
+    731,
+    810
+  ],
+  "validation_seeds": [
+    820
+  ],
+  "test_seeds": [
+    830,
+    831
+  ],
+  "methods": [
+    "D",
+    "E"
+  ],
+  "behaviors": [
+    "continue",
+    "stop",
+    "reverse"
+  ],
+  "new_method": "E removes long-gap anchor shortcut, caps spatial association gate at 1.10m, uses unmatched alternatives and joint assignment; does not solve identity ambiguity. Retains all unmatched track risk.",
+  "unchanged": "same physical map RGB-D sensor and threshold, no true identity or appearance ID",
+  "local_motion": "separate exploratory curved-rollout planner; pilot results not pooled with D/E comparison",
+  "frozen_before_test": true,
+  "selection": "E retained as conservative candidate despite slower validation; D retained as efficiency reference. No superiority assumed."
+}

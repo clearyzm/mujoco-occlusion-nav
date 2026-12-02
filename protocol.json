@@ -1,0 +1,98 @@
+{
+  "version": "rgbd-stage6-v1",
+  "dt": 0.15,
+  "max_time": 24.0,
+  "robot_radius": 0.28,
+  "ped_radius": 0.25,
+  "max_speed": 0.85,
+  "max_accel": 0.8,
+  "sensor_range": 9.0,
+  "sensor_fov_deg": 106.260204708,
+  "detection_sigma": 0.1,
+  "miss_probability": 0.02,
+  "near_miss_clearance": 0.2,
+  "wait_speed": 0.05,
+  "goal_tolerance": 0.12,
+  "horizon": 2.4,
+  "prediction_steps": 16,
+  "hypotheses": 96,
+  "risk_threshold": 0.12,
+  "fixed_margin": 0.4,
+  "risk_sweep": [
+    0.06,
+    0.12,
+    0.24
+  ],
+  "methods": [
+    "A",
+    "B",
+    "C",
+    "C_no_age",
+    "C_short_history",
+    "C_no_visibility"
+  ],
+  "splits": {
+    "development": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "layouts": [
+        "corner",
+        "furniture",
+        "narrow"
+      ],
+      "behaviors": [
+        "continue",
+        "stop",
+        "reverse"
+      ]
+    },
+    "validation": {
+      "seeds": [
+        100,
+        101,
+        102,
+        103
+      ],
+      "layouts": [
+        "corner",
+        "furniture",
+        "narrow"
+      ],
+      "behaviors": [
+        "continue",
+        "stop",
+        "reverse"
+      ]
+    },
+    "test": {
+      "seeds": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209
+      ],
+      "layouts": [
+        "corner",
+        "furniture",
+        "narrow"
+      ],
+      "behaviors": [
+        "continue",
+        "stop",
+        "reverse"
+      ]
+    }
+  },
+  "notes": "Test layouts use held-out geometric variants; reverse tests include a hold before return absent from development. All generated cases retained even if closed-loop observation never includes occlusion. No learned policy in stage 1.",
+  "use_negative_visibility": false
+}
