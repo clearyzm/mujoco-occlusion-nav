@@ -92,3 +92,31 @@ python run_motion_pilot.py --seed 851
 系统已展示“观察—遮挡记忆—预测风险—减速/恢复”以及带转向的局部绕行和停车。策略读取观测、历史、内部估计和声明的已知静态地图；完整人物真值用于独立评分与回放。界面中“同帧不计遮挡轨迹”是诊断性动作重算，不能当作另一个完整闭环实验。
 
 限制：受控青色检测不是通用行人检测；无外观重识别；理想定位和标定；脚本人物；风险分数不是碰撞概率；局部绕行中七名配角静止。尚未实现约束强化学习、真实硬件和未知餐厅泛化。本轮重点是可复查的演示与终点故障修复。
+---
+
+## CoRL 2025 Baseline Reproduction & Temporary Occlusion Stress Test (`GenSafeNav`)
+
+To empirically validate whether temporary pedestrian occlusion degrades state-of-the-art safe crowd navigation, I locally reproduced the official CoRL 2025 baseline [**GenSafeNav**](https://github.com/tasl-lab/GenSafeNav) (Yao et al., PMLR 305:4206–4225) on an RTX 4060 GPU across all 4 official pretrained models (1,000 full-visibility episodes), and then ran a non-destructive 300-episode temporary occlusion stress test on the best-performing `Ours_GST` (`05207.pt`) model.
+
+[./gensafenav_ep6_occlusion_compare.gif]
+
+*Episode #6 side-by-side comparison using the identical scene and pretrained weight (`05207.pt`). Left (full visibility): smooth safe navigation to the goal. Right (1.5s intermittent occlusion at 1.2–5.0 m): trajectory prediction and DtACI risk calibration lag upon pedestrian reappearance (orange dashed `!`), causing a collision at `t = 5.75s`.*
+
+### Stress-Test Summary (`Ours_GST`, 100 Episodes per Regime)
+
+| Regime | Success Rate (SR) | Collision Rate (CR) | Timeout | Future Trajectory Intrusion | Min Dist (m) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `none` (Original Full Visibility) | **98.00%** | **2.00%** | 0.00% | 2.92% | 0.4277 |
+| `partition` (4m Static Partition) | 97.00% | 3.00% | 0.00% | 2.89% | 0.4407 |
+| `intermittent_1.5s` (1.5s / 3.5s, 1.2–5.0m) | **84.00%** | **16.00% (8×)** | 0.00% | **8.42% (2.9×)** | 0.3836 |
+
+### Files Included in This Repository
+- `test_occlusion_stress.py`: Non-destructive runtime monkey-patch for `CrowdSimPredRealGST.generate_ob` injecting static partition and 1.5s intermittent occlusion while keeping official collision scoring unchanged.
+- `render_occlusion_gif_v3.py`: Sequential rollout recorder and side-by-side PPT/web GIF renderer highlighting occluded (`?`) and just-reappeared (`!`) pedestrians.
+- `gensafenav_ep6_occlusion_compare.gif`: Rendered Episode #6 failure-mode comparison used in my research showcase and presentation slides.
+
+### Quick Reproduction (inside the `GenSafeNav` environment)
+```bash
+# Place test_occlusion_stress.py and render_occlusion_gif_v3.py in the GenSafeNav root directory:
+python3 test_occlusion_stress.py
+python3 render_occlusion_gif_v3.py --scan 20 --top 2 --fps 6
