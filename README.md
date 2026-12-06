@@ -98,7 +98,7 @@ python run_motion_pilot.py --seed 851
 
 To empirically validate whether temporary pedestrian occlusion degrades state-of-the-art safe crowd navigation, I locally reproduced the official CoRL 2025 baseline [**GenSafeNav**](https://github.com/tasl-lab/GenSafeNav) (Yao et al., PMLR 305:4206–4225) on an RTX 4060 GPU across all 4 official pretrained models (1,000 full-visibility episodes), and then ran a non-destructive 300-episode temporary occlusion stress test on the best-performing `Ours_GST` (`05207.pt`) model.
 
-[./gensafenav_ep6_occlusion_compare.gif]
+<img src="./gensafenav_ep6_occlusion_compare.gif" alt="GenSafeNav Episode 6 Occlusion Comparison" width="100%" />
 
 *Episode #6 side-by-side comparison using the identical scene and pretrained weight (`05207.pt`). Left (full visibility): smooth safe navigation to the goal. Right (1.5s intermittent occlusion at 1.2–5.0 m): trajectory prediction and DtACI risk calibration lag upon pedestrian reappearance (orange dashed `!`), causing a collision at `t = 5.75s`.*
 
