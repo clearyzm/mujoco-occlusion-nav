@@ -1,5 +1,11 @@
 # MuJoCo 遮挡导航展示 v10
+## Interactive 3D Showcase (`v26`)
 
+- **Live Online 3D Studio**: [Launch MuJoCo Occlusion Studio v26 ↗](https://clearyzm.github.io/personal-website/occlusion-demo-v26/index.html)
+- **Active-Observation Comparison**: [Closed-Loop Evidence Page ↗](https://clearyzm.github.io/personal-website/occlusion-demo-v26/evidence/closed-loop.html)
+- **Offline Single-File Download**: [Release v26 (`MuJoCo_v26_Offline.html`) ↗](https://github.com/clearyzm/mujoco-occlusion-nav/releases/tag/v26)
+
+> **Scope Note**: `v26` is a visual presentation upgrade (rebuilt 3D delivery robot, restaurant interior, articulated pedestrian silhouettes, camera/top-down controls, and M/N video player) built on the exact same frozen D/E, M/N, and v24 experimental logs (verified via SHA-256). No new algorithm improvement claims are introduced.
 ## 先看展示
 
 下载独立文件 `Occlusion_Studio_v10.html`，用桌面版 Chrome 或 Edge 打开。网页离线运行，无需安装 MuJoCo。它回放已经实际运行的闭环实验，不是在浏览器中重新运行物理仿真。打开大文件时稍等片刻。
