@@ -1,5 +1,7 @@
 # Occlusion-Duration-Aware Constrained RL for Anti-Spill Wheeled Food-Delivery Navigation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25041458.svg)](https://doi.org/10.5281/zenodo.25041458)
+[![IEEE RA-L](https://img.shields.io/badge/IEEE%20RA--L-Under%20Review%20(26--8010)-00629B.svg)](https://doi.org/10.5281/zenodo.25041458)
 [![Preprint PDF](https://img.shields.io/badge/Preprint-PDF-b31b1b.svg)](routeA_antispill_benchmark/occlusion_aware_delivery_nav_preprint.pdf)
 [![MuJoCo](https://img.shields.io/badge/Simulator-MuJoCo%204.1-blue.svg)](https://mujoco.org/)
 [![Python](https://img.shields.io/badge/Framework-Gymnasium%20%2B%20SB3-green.svg)](https://stable-baselines3.readthedocs.io/)
@@ -7,7 +9,7 @@
 Official MuJoCo 4.1 benchmark, training/evaluation scripts, 600-rollout raw data, and interactive occlusion-navigation showcase for:
 
 > **Occlusion-Duration-Aware Constrained Reinforcement Learning for Anti-Spill Wheeled Food-Delivery Navigation**  
-> Zimo Yang, Dec. 2026 — [Paper PDF](routeA_antispill_benchmark/occlusion_aware_delivery_nav_preprint.pdf) · [Project Website](https://clearyzm.github.io/personal-website/) · [Benchmark Folder](routeA_antispill_benchmark/)
+> [Zimo Yang](https://orcid.org/0009-0005-3201-7557), Dec. 2026 — Under Review at *IEEE Robotics and Automation Letters (RA-L)* (Manuscript ID: `26-8010`) · [Zenodo Preprint (DOI)](https://doi.org/10.5281/zenodo.25041458) · [Paper PDF](routeA_antispill_benchmark/occlusion_aware_delivery_nav_preprint.pdf) · [Project Website](https://clearyzm.github.io/personal-website/) · [Benchmark Folder](routeA_antispill_benchmark/)
 
 ---
 
@@ -43,7 +45,9 @@ Raw per-episode evaluation logs (600 rollouts) and summary tables are archived i
   title={Occlusion-Duration-Aware Constrained Reinforcement Learning for Anti-Spill Wheeled Food-Delivery Navigation},
   author={Yang, Zimo},
   year={2026},
-  note={Preprint. Code: https://github.com/clearyzm/mujoco-occlusion-nav}
+  doi={10.5281/zenodo.25041458},
+  url={https://doi.org/10.5281/zenodo.25041458},
+  note={Preprint on Zenodo (DOI: 10.5281/zenodo.25041458); under review at IEEE Robotics and Automation Letters (RA-L), Manuscript ID: 26-8010. Code: https://github.com/clearyzm/mujoco-occlusion-nav}
 }
 ```
 
