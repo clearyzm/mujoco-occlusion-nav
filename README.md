@@ -1,3 +1,49 @@
+# Occlusion-Duration-Aware Constrained RL for Anti-Spill Wheeled Food-Delivery Navigation
+
+[[https://img.shields.io/badge/Preprint-PDF-b31b1b.svg]](routeA_antispill_benchmark/occlusion_aware_delivery_nav_preprint.pdf)
+[[https://img.shields.io/badge/Simulator-MuJoCo%204.1-blue.svg]](https://mujoco.org/)
+[[https://img.shields.io/badge/Framework-Gymnasium%20%2B%20SB3-green.svg]](https://stable-baselines3.readthedocs.io/)
+
+Official MuJoCo 4.1 benchmark, training/evaluation scripts, and 600-rollout raw data for:
+
+> **Occlusion-Duration-Aware Constrained Reinforcement Learning for Anti-Spill Wheeled Food-Delivery Navigation**  
+> Zimo Yang, Dec. 2026 — [Paper PDF](routeA_antispill_benchmark/occlusion_aware_delivery_nav_preprint.pdf) · [Project Website](https://clearyzm.github.io/personal-website/) · [Benchmark Folder](routeA_antispill_benchmark/)
+
+## Key Results (3 Training Seeds × 50 Paired Eval Seeds = 150 Rollouts/Method)
+
+| Method | Success (%) ↑ | Ped Collision (%) ↓ | Min Clearance (m) ↑ | Peak Slosh (°) ↓ | Spill >18° (%) ↓ | Travel Time (s) ↓ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Unconstrained PPO | 92.67 ± 1.15 | 7.33 ± 1.15 | 0.73 ± 0.04 | 41.37 ± 1.42 | 100.00 ± 0.00 | **4.68 ± 0.11** |
+| Safe+Slosh PPO-Lag (No Mem) | 89.33 ± 11.55 | 4.00 ± 0.00 | **0.96 ± 0.06** | 19.57 ± 0.71 | 50.67 ± 16.17 | 4.81 ± 0.23 |
+| Frame-Stack PPO-Lag (4-Frm) | **93.33 ± 4.62** | 6.67 ± 4.62 | 0.88 ± 0.03 | 21.64 ± 4.50 | 60.67 ± 31.26 | 4.92 ± 0.19 |
+| **Ours (Bounded Occ-Mem + Dual PPO-Lag)** | 91.33 ± 5.03 | **2.67 ± 2.31** | **0.96 ± 0.03** | **18.73 ± 2.79** | **45.33 ± 30.02** | **4.83 ± 0.04** |
+
+[routeA_antispill_benchmark/fig_routeA_4way.png]
+
+## Quick Reproduction
+
+```bash
+cd routeA_antispill_benchmark
+pip install -r requirements.txt
+python restaurant_env.py        # Physics & occlusion sanity check
+python train_routeA.py          # Train 4 methods x 3 seeds (101, 202, 303)
+python eval_routeA.py           # Paired evaluation on Eval Seeds 1000-1049
+```
+
+Raw per-episode evaluation logs are archived in `routeA_antispill_benchmark/routeA_3seed_raw.json`.
+
+## Citation
+
+```bibtex
+@article{yang2026occlusion,
+  title={Occlusion-Duration-Aware Constrained Reinforcement Learning for Anti-Spill Wheeled Food-Delivery Navigation},
+  author={Yang, Zimo},
+  year={2026},
+  note={Preprint. Code: [https://github.com/clearyzm/mujoco-occlusion-nav](https://github.com/clearyzm/mujoco-occlusion-nav)}
+}
+```
+
+---
 # MuJoCo 遮挡导航展示 v10
 ## Interactive 3D Showcase (`v26`)
 
